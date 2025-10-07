@@ -1,7 +1,7 @@
 //Connor Forystek
-//September 15, 2025
-// Purpose: Create a Bank Account system to simulate basic banking operations
-//Assignment: Lab Activities: Objects and Classes 1
+//October 5, 2025
+// Purpose: Create a Bank Account system to simulate basic banking operations and further enhance the management system
+//Assignment: Lab Activities: Objects and Classes 2
 
 #include <iostream>
 #include <vector>
@@ -16,9 +16,102 @@ class BankAccount {
         string accountNumber;
         string accountHolderName;
         double balance;
+        int* _data;
+        int _size;
+
     public:
     BankAccount(string accountNumber, string accountHolderName, double balance) {}
     BankAccount();
+
+    // Destructor
+    ~BankAccount()
+    {
+        delete[] _data;
+    }
+    // Copy Constructor
+    BankAccount(const BankAccount& other)
+    {
+        //_data = new int[_size];
+        //for (int i = 0; i < _size; i++) {
+        //    _data[i] = other._data[i];
+        //}
+        accountNumber = other.accountNumber;
+        accountHolderName = other.accountHolderName;
+        balance = other.balance;
+
+    }
+    //Copy Assignment Operator
+    BankAccount& operator=(const BankAccount& other)
+    {
+        if (this == &other) {
+            return *this;
+        }
+
+        delete[] _data;
+
+        accountNumber = other.accountNumber;
+        accountHolderName = other.accountHolderName;
+        balance = other.balance;
+
+        _data = new int[_size];
+        for (int i = 0; i < _size; i++) {
+            _data[i] = other._data[i];
+        }
+        return *this;
+    }
+
+    BankAccount& operator+=(double amount)
+    {
+        if (balance > 0) {
+            balance += amount;
+        }
+        else {
+            cout << "Your account's balance does not have enough money" << endl;
+        }
+        balance += amount;
+        return *this;
+    }
+    BankAccount& operator-=(double amount)
+    {
+        if (balance > 0) {
+            balance -= amount;
+        }
+        else {
+            cout << "Your account's balance does not have enough money" << endl;
+        }
+        return *this;
+    }
+    bool operator==(const BankAccount& other) const {
+        return accountNumber == other.accountNumber;
+    }
+    bool operator<(const BankAccount& other) const {
+        return balance < other.balance;
+    }
+    bool operator>(const BankAccount& other) const {
+        return balance > other.balance;
+    }
+
+    static void printAccount(const BankAccount& account) {
+        cout << "AccountNumber: " << account.accountNumber << endl;
+        cout << "AccountHolderName: " << account.accountHolderName << endl;
+        cout << "Balance: " << account.balance << endl;
+    }
+
+    static BankAccount createAccountFromInput() {
+        string tempNum;
+        string tempHolderName;
+        double tempBalance;
+
+        cout << "Enter an account number" << endl;
+        cin >> tempNum;
+        cout << "Enter an account holder name" << endl;
+        cin >> tempHolderName;
+        cout << "Enter an balance" << endl;
+        cin >> tempBalance;
+        return BankAccount(tempNum, tempHolderName, tempBalance);
+
+    }
+
     string name;
     string number;
 
@@ -66,11 +159,10 @@ int displayMenu() {
     cout << "Option 1: Change Account Holder Name" << endl;
     cout << "Option 2: Deposit Amount" << endl;
     cout << "Option 3: Withdraw Amount" << endl;
-    cout << "Option 4: Display Balance" << endl;
-    cout << "Option 5: Display Account Number" << endl;
-    cout << "Option 6: Display Account Holder Name" << endl;
-    cout << "Option 7: Change Account Number" << endl;
-    cout << "Option 8: Quit" << endl;
+    cout << "Option 4: Display Account Number, Account Holder Name, and Balance" << endl;
+    cout << "Option 5: Create a new Account" << endl;
+    cout << "Option 6: Change Account Number" << endl;
+    cout << "Option 7: Quit" << endl;
 
     int choice;
     cin >> choice;
@@ -79,15 +171,14 @@ int displayMenu() {
         cin.clear();
         cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
         cout <<"Invalid choice" << endl;
-        cout <<"Enter another choice between 1 and 8" << endl;
+        cout <<"Enter another choice between 1 and 6" << endl;
         cout << "Option 1: Change Account Holder Name" << endl;
         cout << "Option 2: Deposit Amount" << endl;
         cout << "Option 3: Withdraw Amount" << endl;
-        cout << "Option 4: Display Balance" << endl;
-        cout << "Option 5: Display Account Number" << endl;
-        cout << "Option 6: Display Account Holder Name" << endl;
-        cout << "Option 7: Change Account Number" << endl;
-        cout << "Option 8: Quit" << endl;
+        cout << "Option 4: Display Account Number, Account Holder Name, and Balance" << endl;
+        cout << "Option 5: Create a new Account" << endl;
+        cout << "Option 6: Change Account Number" << endl;
+        cout << "Option 7: Quit" << endl;
         cin >> choice;
     }
     return choice;
@@ -136,38 +227,33 @@ int main() {
                 currentAccount.withdraw(balanceChange);
                 cout << "You have withdrawn $" << balanceChange << endl;
                 break;
-            //This section allows the user to check what the account's balance is
+            //This section allows the user to check what the account's details are
             case 4:
-                cout << "Your account's balance is: " << currentAccount.getBalance() << endl;
+                void printAccount();
                 break;
-            //This section allows the user to check what the account number is
             case 5:
-                cout << "Your account's number is: " << currentAccount.getAccountNumber() << endl;
-                break;
-            //This section allows the user to check what the account's holder name is
-            case 6:
-                cout << "Your account's holder name is: " << currentAccount.getAccountHolderName() << endl;
+                BankAccount createAccountFromInput();
                 break;
             //This section allows the user to input a new account number and change it
-            case 7:
+            case 6:
                 cout << "Please enter new Account Number" << endl;
                 cin >> currentAccountNumber;
                 currentAccount.setAccountNumber(currentAccountNumber);
                 account.push_back(currentAccount);
                 cout << "Account Number Changed" << endl;
                 break;
-            case 8:
-                //This section exits the code when 8 is received
+            case 7:
+                //This section exits the code when 7 is received
                 cout << "Exiting The Banking Program." << endl;
                 cout << "Goodbye!" << endl;
                 break;
             default:
-                //This section makes sure that the input is between 1-8
-                cout << "That is an invalid choice. Please choose 1-8" << endl;
+                //This section makes sure that the input is between 1-7
+                cout << "That is an invalid choice. Please choose 1-7" << endl;
                 break;
         }
 
-    }while (input != 8); //This section ends the do / while loop when 8 is inputted
+    }while (input != 7); //This section ends the do / while loop when 7 is inputted
 
     return 0;
 }

@@ -1,5 +1,5 @@
 //Connor Forystek
-//October 5, 2025
+//October 5, 2025.
 // Purpose: Create a Bank Account system to simulate basic banking operations and further enhance the management system
 //Assignment: Lab Activities: Objects and Classes 2
 
